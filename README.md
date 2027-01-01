@@ -14,7 +14,9 @@ An unsupervised learning project that groups customers by demographics, income, 
 - [Methodology](#methodology)
 - [Results](#results)
 - [Business Recommendations](#business-recommendations)
+- [Dashboard Preview](#dashboard-preview)
 - [Deliverables](#deliverables)
+- [How to Run](#how-to-run)
 - [Conclusion](#conclusion)
 - [Author](#author)
 
@@ -30,6 +32,10 @@ The **Customer Personality Analysis** dataset contains 2,240 customer records an
 - Product spending
 - Purchase channels
 - Marketing campaign responses
+
+**Dataset Source:** [Customer Personality Analysis – Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis)
+
+The dataset is not included in this repository. Download it and place `marketing_campaign.csv` inside the `dataset` folder before running the notebook.
 
 ## Tech Stack
 
@@ -57,9 +63,10 @@ The **Customer Personality Analysis** dataset contains 2,240 customer records an
 
 ### Data Preprocessing
 
-- Addressed missing values in the income field.
-- Excluded three records with ages above 100 and one extreme-income record.
-- Engineered `Age`, `Total Spending`, and `Total Purchases` features.
+- Addressed 24 missing values in the income field using median imputation.
+- Applied age and income filters to remove 28 records.
+- Engineered `Age`, `Total_Spending`, and `Total_Purchases` features.
+- Selected eight numerical features for clustering.
 - Standardized numerical features using `StandardScaler`.
 
 The final modelling dataset contains **2,212 customer records**.
@@ -70,38 +77,4 @@ The final modelling dataset contains **2,212 customer records**.
 |---|---|
 | Algorithm | K-Means |
 | Number of clusters | 3 |
-| Silhouette Score | 0.2542 |
-
-### Customer Segments
-
-| Segment | Customers | Share | Profile |
-|---|---:|---:|---|
-| High-Value | 546 | 24.68% | Highest income, spending, and purchasing activity |
-| Moderate-Value | 721 | 32.59% | Moderate income and spending, good purchasing activity |
-| Low-Spending | 945 | 42.72% | Lowest spending and purchases, more website visits on average |
-
-> **Note:** A Silhouette Score of 0.2542 indicates that the clusters overlap considerably. The segments are best treated as broad behavioural profiles rather than sharply separated groups.
-
-## Business Recommendations
-
-| Segment | Recommended Strategy |
-|---|---|
-| High-Value | Loyalty rewards and premium product recommendations |
-| Moderate-Value | Cross-selling and targeted marketing campaigns |
-| Low-Spending | Affordable bundles and personalized promotions |
-
-## Deliverables
-
-- Customer segmentation dataset
-- Cluster comparison report
-- Customer segmentation dashboard
-- Trained K-Means model
-- Fitted `StandardScaler` object
-
-## Conclusion
-
-This project shows how unsupervised learning can reveal meaningful patterns in customer behaviour. The resulting profiles provide a practical starting point for targeted marketing and business decision-making.
-
-## Author
-
-**Bhavya Naga Lakshmi**
+| Silhouette Score |
