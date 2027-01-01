@@ -22,54 +22,45 @@ An unsupervised learning project that groups customers by demographics, income, 
 
 ## Overview
 
-Businesses serve customers with very different needs and spending habits. This project applies K-Means clustering to identify distinct customer segments and translate them into actionable marketing strategies.
+This project applies K-Means clustering to identify distinct customer segments based on demographics, income, spending habits, and purchasing behaviour.
 
 ## Dataset
 
-The **Customer Personality Analysis** dataset contains 2,240 customer records and 29 original attributes, covering:
+The Customer Personality Analysis dataset contains 2,240 customer records and 29 original attributes.
 
-- Demographics and income
-- Product spending
-- Purchase channels
-- Marketing campaign responses
+Source: [Customer Personality Analysis – Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis)
 
-**Dataset Source:** [Customer Personality Analysis – Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis)
-
-The dataset is not included in this repository. Download it and place `marketing_campaign.csv` inside the `dataset` folder before running the notebook.
+The dataset is not included in this repository. Download it and place `marketing_campaign.csv` inside the `dataset` folder.
 
 ## Tech Stack
 
-| Purpose | Tools |
-|---|---|
-| Language | Python |
-| Data manipulation | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Machine learning | Scikit-learn |
-| Development environment | Jupyter Notebook |
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
+- Jupyter Notebook
 
 ## Methodology
 
-### Workflow
-
-1. Data collection and loading
-2. Data inspection and exploratory data analysis
-3. Data cleaning and missing-value handling
-4. Feature engineering
-5. Feature selection and standardization
+1. Data loading and exploration
+2. Data cleaning and missing-value handling
+3. Feature engineering
+4. Feature selection
+5. Standardization using StandardScaler
 6. K-Means clustering
-7. Cluster evaluation (Elbow Method and Silhouette Score)
+7. Elbow Method and Silhouette Score evaluation
 8. Customer profiling and visualization
 9. Business recommendations
 
 ### Data Preprocessing
 
-- Addressed 24 missing values in the income field using median imputation.
-- Applied age and income filters to remove 28 records.
-- Engineered `Age`, `Total_Spending`, and `Total_Purchases` features.
+- Handled 24 missing income values using median imputation.
+- Applied age and income filters, removing 28 records.
+- Created Age, Total_Spending, and Total_Purchases features.
 - Selected eight numerical features for clustering.
-- Standardized numerical features using `StandardScaler`.
+- Applied StandardScaler.
 
-The final modelling dataset contains **2,212 customer records**.
+Final modelling dataset: **2,212 records**.
 
 ## Results
 
@@ -77,4 +68,71 @@ The final modelling dataset contains **2,212 customer records**.
 |---|---|
 | Algorithm | K-Means |
 | Number of clusters | 3 |
-| Silhouette Score |
+| Silhouette Score | 0.2542 |
+
+### Model Selection
+
+Although K=2 achieved a higher silhouette score (0.3074), K=3 was selected as a business-oriented compromise because it provided three interpretable customer profiles.
+
+The silhouette score of 0.2542 indicates considerable cluster overlap. These segments should therefore be treated as broad behavioural profiles.
+
+### Customer Segments
+
+| Segment | Customers | Share | Average Income | Average Spending |
+|---|---:|---:|---:|---:|
+| High-Value | 546 | 24.68% | 76,955.09 | 1,372.56 |
+| Moderate-Value | 721 | 32.59% | 57,597.27 | 676.18 |
+| Low-Spending | 945 | 42.72% | 33,214.58 | 112.52 |
+
+## Business Recommendations
+
+| Segment | Recommended Strategy |
+|---|---|
+| High-Value | Loyalty rewards and premium product recommendations |
+| Moderate-Value | Cross-selling and targeted marketing campaigns |
+| Low-Spending | Affordable bundles and personalized promotions |
+
+## Dashboard Preview
+
+![Customer Segmentation Dashboard](outputs/visualizations/customer_segmentation_dashboard.png)
+
+## Deliverables
+
+- Customer segment analysis
+- Cluster comparison report
+- Customer segmentation dashboard
+- Trained K-Means model
+- Fitted StandardScaler object
+- Jupyter Notebook
+
+## How to Run
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/rbhavya277-glitch/Customer-Segmentation-ML.git
+   ```
+
+2. Install dependencies:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Download the dataset from Kaggle and place it in the `dataset` folder as `marketing_campaign.csv`.
+
+4. Start Jupyter:
+
+   ```bash
+   jupyter notebook
+   ```
+
+5. Open `notebooks/customer_segmentation.ipynb` and run the cells in order.
+
+## Conclusion
+
+This project demonstrates how unsupervised machine learning can reveal patterns in customer behaviour and provide useful customer profiles for targeted marketing and business decision-making.
+
+## Author
+
+**Bhavya Naga Lakshmi**
